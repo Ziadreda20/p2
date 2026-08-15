@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوديسي | بوابتك لسياحة الفضاء الخارجي</title>
+    <link rel="stylesheet" href="text.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">أوديسي<span>.فضاء</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#destinations" class="active">الوجهات الكونية</a></li>
+                <li><a href="#vessels">المركبات</a></li>
+                <li><a href="#booking">حجز رحلة</a></li>
+            </ul>
+        </nav>
+        <a href="#booking" class="btn-glow">انطلق الآن</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">عصر السفر بين الكواكب بدأ</span>
+            <h1>تخطَّ حدود الأرض واستكشف المجرة</h1>
+            <p>احجز مقعدك على متن أحدث المركبات الفضائية المزودة بتقنيات الجاذبية الاصطناعية لرحلات استثنائية حول القمر، المريخ، وحزام الكويكبات.</p>
+            <a href="#destinations" class="btn-glow">استعرض الرحلات</a>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations-section" id="destinations">
+        <h2 class="section-title">أبرز الوجهات المتاحة</h2>
+        <div class="destinations-grid">
+            
+            <!-- Destination 1 -->
+            <div class="card">
+                <div class="planet-preview planet-moon">
+                    <span class="flight-time">مدة الرحلة: 3 أيام</span>
+                </div>
+                <div class="card-body">
+                    <h3>منتجع مدار القمر</h3>
+                    <p class="desc">استمتع بإطلالة مباشرة على شروق الأرض من غرفتك الفندقية في مدار القمر المنخفض.</p>
+                    <div class="card-footer">
+                        <span class="price">45,000 $</span>
+                        <a href="#booking" class="btn-outline">اختيار الوجهة</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Destination 2 -->
+            <div class="card">
+                <div class="planet-preview planet-mars">
+                    <span class="flight-time">مدة الرحلة: 3 أشهر</span>
+                </div>
+                <div class="card-body">
+                    <h3>مستعمرة قبة المريخ</h3>
+                    <p class="desc">جولة استكشافية في وادي البحارة وسهول الكوكب الأحمر مع بدلات الجيل الجديد للضغط الجوي.</p>
+                    <div class="card-footer">
+                        <span class="price">120,000 $</span>
+                        <a href="#booking" class="btn-outline">اختيار الوجهة</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Destination 3 -->
+            <div class="card">
+                <div class="planet-preview planet-europa">
+                    <span class="flight-time">مدة الرحلة: 6 أشهر</span>
+                </div>
+                <div class="card-body">
+                    <h3>أعماق جليد قمر أوروبا</h3>
+                    <p class="desc">رحلة علمية وسياحية فريدة لمشاهدة المحيطات الجوفية المتجمدة حول كوكب المشتري.</p>
+                    <div class="card-footer">
+                        <span class="price">250,000 $</span>
+                        <a href="#booking" class="btn-outline">اختيار الوجهة</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-section" id="booking">
+        <div class="booking-container">
+            <h2 class="section-title">تصريح الانطلاق الفضائي</h2>
+            <form class="booking-form">
+                
+                <div class="form-group">
+                    <label for="destination">الوجهة المستهدفة:</label>
+                    <select id="destination" required>
+                        <option value="" disabled selected>-- حدد مدار الرحلة --</option>
+                        <option value="moon">مدار القمر (45,000 $)</option>
+                        <option value="mars">مستعمرة المريخ (120,000 $)</option>
+                        <option value="europa">قمر أوروبا - المشتري (250,000 $)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="launch-date">نافذة الإطلاق:</label>
+                        <input type="date" id="launch-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cabin-class">فئة الكابينة:</label>
+                        <select id="cabin-class" required>
+                            <option value="standard">استكشافية (Standard)</option>
+                            <option value="vip">أجنحة الجاذبية الكاملة (VIP)</option>
+                            <option value="quantum">جناح القبة البانورامية (Quantum)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="passengers">عدد رواد الرحلة:</label>
+                        <input type="number" id="passengers" min="1" max="4" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="training-status">جاهزية تدريب انعدام الوزن:</label>
+                        <select id="training-status">
+                            <option value="ready">أتممت التدريب مسبقاً</option>
+                            <option value="need-training">أحتاج دورة تأهيلية (3 أيام)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pilot-name">اسم المسافر الرئيسي:</label>
+                    <input type="text" id="pilot-name" placeholder="الاسم الرباعي كما في جواز السفر" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-comm">وسيلة التواصل (البريد الإلكتروني):</label>
+                    <input type="email" id="contact-comm" placeholder="user@galaxy.com" required>
+                </div>
+
+                <button type="submit" class="btn-glow submit-btn">إصدار تصريح الرحلة</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 محطة أوديسي الفضائية الموحدة - جميع بروتوكولات الإطلاق معتمدة.</p>
+    </footer>
+
+</body>
+</html>

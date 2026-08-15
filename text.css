@@ -1,0 +1,406 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-deep: #050608;
+    --panel-bg: #0d1117;
+    --panel-hover: #131822;
+    --input-bg: #080a0f;
+    --neon-green: #00ff88;
+    --neon-orange: #ff5500;
+    --border-tech: #1f2937;
+    --border-glow: rgba(0, 255, 136, 0.4);
+    --text-pure: #ffffff;
+    --text-dim: #8b949e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-pure);
+    line-height: 1.6;
+    background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Header & Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 8%;
+    background-color: rgba(5, 6, 8, 0.95);
+    border-bottom: 2px solid var(--border-tech);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.2rem;
+}
+
+.nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.3rem 0;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--neon-green);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--neon-green);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* Sci-Fi Cut Buttons */
+.btn-glow {
+    display: inline-block;
+    background: var(--neon-green);
+    color: #000000;
+    padding: 0.75rem 1.8rem;
+    font-weight: 900;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.25s ease;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+}
+
+.btn-glow:hover {
+    background: #ffffff;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 1px solid var(--neon-orange);
+    color: var(--neon-orange);
+    padding: 0.5rem 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: all 0.25s ease;
+}
+
+.btn-outline:hover {
+    background-color: var(--neon-orange);
+    color: #000000;
+    box-shadow: 0 0 15px rgba(255, 85, 0, 0.5);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-tech);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.badge {
+    background: transparent;
+    color: var(--neon-orange);
+    padding: 0.4rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    border: 1px dashed var(--neon-orange);
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.hero h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+    color: var(--text-pure);
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+}
+
+.hero p {
+    color: var(--text-dim);
+    font-size: 1.15rem;
+    margin-bottom: 2.2rem;
+}
+
+/* Destinations Section */
+.destinations-section {
+    padding: 6rem 8%;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    height: 4px;
+    background: var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+.card {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-tech);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--neon-green);
+    background-color: var(--panel-hover);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.1);
+}
+
+.planet-preview {
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--border-tech);
+}
+
+.planet-moon { background: radial-gradient(circle at center, #27272a, #09090b); }
+.planet-mars { background: radial-gradient(circle at center, #ea580c, #431407); }
+.planet-europa { background: radial-gradient(circle at center, #0284c7, #082f49); }
+
+.flight-time {
+    background: #000000;
+    color: var(--neon-green);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--neon-green);
+}
+
+.card-body {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-body h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.card-body .desc {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+    flex: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-tech);
+    padding-top: 1.2rem;
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--neon-green);
+}
+
+/* Booking Form Section */
+.booking-section {
+    padding: 6rem 8%;
+    background-color: #030406;
+    border-top: 1px solid var(--border-tech);
+}
+
+.booking-container {
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: var(--panel-bg);
+    padding: 3rem;
+    border: 1px solid var(--border-tech);
+    border-top: 3px solid var(--neon-green);
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.form-row {
+    display: flex;
+    gap: 1.2rem;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--neon-green);
+    text-transform: uppercase;
+}
+
+input, select {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-tech);
+    color: var(--text-pure);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0;
+    outline: none;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%2300ff88' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: left 0.8rem center;
+    padding-left: 2.5rem;
+}
+
+select option {
+    background-color: #0d1117;
+    color: #ffffff;
+}
+
+input:focus, select:focus {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 1.2rem;
+    padding: 1rem;
+    font-size: 1.15rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    border-top: 1px solid var(--border-tech);
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    background-color: var(--bg-deep);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .destinations-section, 
+    .booking-section {
+        padding: 4rem 5%;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .booking-container {
+        padding: 1.8rem;
+    }
+}
